@@ -528,7 +528,8 @@ async def run_server():
         if len(a) == 2 and hasattr(a[0], 'respond'):
             if a[1].headers.get('Upgrade', '').lower() != 'websocket': return a[0].respond(HTTPStatus.OK, 'MOUSE_OVER server OK\n')
         elif len(a) == 2 and a[1].get('Upgrade', '').lower() != 'websocket': return (HTTPStatus.OK, [], b'MOUSE_OVER server OK\n')
-    port = int(os.environ.get("PORT", 8765))
+    port = int(os.environ.get("SERVER_PORT") or os.environ.get("PORT") or 25770)
+
     async with websockets.serve(handler, "0.0.0.0", port, process_request=health, max_size=8192, ping_interval=20, ping_timeout=30):
         print(f"MOUSE_OVER server: 0.0.0.0:{port}, tick {TICK} Hz", flush=True)
         await asyncio.Future()
